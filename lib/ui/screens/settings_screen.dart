@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:network_info_plus/network_info_plus.dart';
@@ -8,6 +9,7 @@ import 'package:wiimote_dsu/models/acc_settings.dart';
 import 'package:wiimote_dsu/models/app_theme_settings.dart';
 import 'package:wiimote_dsu/models/device_settings.dart';
 import 'package:wiimote_dsu/models/gyro_settings.dart';
+import 'package:wiimote_dsu/server/bluetooth_dsu.dart';
 import 'package:wiimote_dsu/ui/screens/tutorial_screen.dart';
 
 final _repoIssuesUri = Uri.parse(
@@ -57,6 +59,27 @@ class _SettingsScreen extends State<SettingsScreen> {
                   ),
                 ),
               ),
+              if (defaultTargetPlatform == TargetPlatform.android)
+                ListTile(
+                  title: Text('Bluetooth DSU server'),
+                  subtitle: Consumer<BluetoothDsuController>(
+                    builder: (context, bluetooth, _) => Text(
+                      bluetooth.enabled
+                          ? bluetooth.statusLabel
+                          : 'Enable this server, then pair both devices in Android Bluetooth settings.',
+                    ),
+                  ),
+                  leading: Icon(Icons.bluetooth_outlined),
+                  trailing: Consumer<BluetoothDsuController>(
+                    builder: (context, bluetooth, _) => Switch(
+                      value: bluetooth.enabled,
+                      onChanged: (value) => bluetooth.setEnabled(value),
+                    ),
+                  ),
+                  onTap: () => context
+                      .read<BluetoothDsuController>()
+                      .openBluetoothSettings(),
+                ),
               ListTile(
                 title: Text('Show tutorial again'),
                 leading: Icon(Icons.school_outlined),
