@@ -65,25 +65,20 @@ class DSUServer {
   }
 
   incomingDataRequest(
-    Uint8List message,
+    Uint8List _message,
     InternetAddress address,
     int port,
   ) async {
-    var flags = message[24];
-    var regId = message[25];
-
-    if (flags == 0 && regId == 0) {
-      if (!clients.containsKey(address)) {
-        print(
-          "[udp] Client connected: " +
-              address.toString() +
-              " on port " +
-              port.toString(),
-        );
-      }
-
-      clients[address] = port;
+    if (!clients.containsKey(address)) {
+      print(
+        "[udp] Client connected: " +
+            address.toString() +
+            " on port " +
+            port.toString(),
+      );
     }
+
+    clients[address] = port;
   }
 
   absToButton(value) {
@@ -296,7 +291,7 @@ class DSUServer {
       this.incoming(datagram!);
     });
 
-    await this.reportLoop(Duration(milliseconds: 1));
+    await this.reportLoop(Duration(milliseconds: 10));
   }
 
   reportLoop(Duration interval) async {

@@ -5,6 +5,7 @@ import android.bluetooth.BluetoothManager
 import android.bluetooth.BluetoothServerSocket
 import android.bluetooth.BluetoothSocket
 import android.content.Context
+import android.util.Log
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
@@ -169,7 +170,12 @@ class BluetoothDsuServer(
             val data = packet.data.copyOf(packet.length)
             try {
                 writePacket(socket.outputStream, data)
-            } catch (_: IOException) {
+            } catch (e: IOException) {
+                Log.w(TAG, "Failed to write DSU packet to Bluetooth", e)
+                try {
+                    socket.close()
+                } catch (_: IOException) {
+                }
                 break
             }
         }
@@ -221,6 +227,7 @@ class BluetoothDsuServer(
     }
 
     companion object {
+        private const val TAG = "WiiMoteDSUBluetooth"
         private const val SERVICE_NAME = "WiiMoteDSU"
         private const val DSU_PORT = 26760
         private const val MAX_PACKET_SIZE = 64 * 1024
