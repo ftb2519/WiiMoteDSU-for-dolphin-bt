@@ -9,6 +9,7 @@ import 'package:wiimote_dsu/models/app_theme_settings.dart';
 import 'package:wiimote_dsu/models/device_settings.dart';
 import 'package:wiimote_dsu/ui/theme/app_themes.dart';
 import 'package:wiimote_dsu/models/gyro_settings.dart';
+import 'package:wiimote_dsu/server/bluetooth_dsu.dart';
 import 'package:wiimote_dsu/server/server_isolate.dart';
 import 'package:wiimote_dsu/ui/screens/device_screen.dart';
 import 'package:wiimote_dsu/ui/screens/settings_screen.dart';
@@ -28,6 +29,7 @@ void main() async {
   final appThemeSettings = AppThemeSettings.getSettings(prefs);
 
   final mainToIsolateStream = await ServerIsolate.init();
+  final bluetoothDsuController = BluetoothDsuController();
 
   final dsuDevice = Device(
     gyroSettings,
@@ -48,6 +50,9 @@ void main() async {
         ChangeNotifierProvider<DeviceSettings>.value(value: deviceSettings),
         ChangeNotifierProvider<AppThemeSettings>.value(value: appThemeSettings),
         Provider<SendPort>.value(value: mainToIsolateStream),
+        ChangeNotifierProvider<BluetoothDsuController>.value(
+          value: bluetoothDsuController,
+        ),
       ],
       child: WiiMoteDSUApp(prefs),
     ),
