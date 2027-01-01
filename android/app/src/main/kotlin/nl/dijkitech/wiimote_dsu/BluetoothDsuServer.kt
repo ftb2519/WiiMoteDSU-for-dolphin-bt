@@ -98,7 +98,7 @@ class BluetoothDsuServer(
                 if (running) {
                     postStatus("error", e.message ?: "Bluetooth server error")
                     try {
-                        Thread.sleep(500)
+                        Thread.sleep(500L)
                     } catch (_: InterruptedException) {
                         Thread.currentThread().interrupt()
                     }
@@ -137,7 +137,7 @@ class BluetoothDsuServer(
                 }
                 udp.close()
                 try {
-                    receiver.join(500)
+                    receiver.join(500L)
                 } catch (_: InterruptedException) {
                     Thread.currentThread().interrupt()
                 }
